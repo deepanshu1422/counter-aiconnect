@@ -6,6 +6,6 @@
 import { AiConnect } from '@tensorpass/aiconnect';
 
 export const client = new AiConnect({
-  openRouterModel: process.env.NEXT_PUBLIC_OPENROUTER_MODEL ?? 'google/gemma-4-31b-it:free',
+  openRouterModel: process.env.NEXT_PUBLIC_OPENROUTER_MODEL ?? 'meta/muse-ember-1.1:free',
   signInCallback: '/aiconnect/callback',
 });
