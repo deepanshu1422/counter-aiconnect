@@ -21,6 +21,11 @@ function foundIds(turn: ChatTurn): string[] {
 }
 
 export function toolCards(turn: ChatTurn, add: (productId: string) => void): ReactNode {
+  // A search made on the way to changing the cart or an order is a lookup, and its cards would push the approval
+  // card out of sight. Only a turn that browses draws them.
+  if (turn.tools.some((tool) => tool.call.name !== 'search_products' && tool.call.name !== 'search_help')) {
+    return null;
+  }
   const products = [...new Set(foundIds(turn))].slice(0, 4).map(findProduct).filter((item) => item !== undefined);
   if (products.length === 0) {
     return null;
