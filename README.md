@@ -3,6 +3,19 @@
 A working coffee store whose assistant runs on **the visitor's own AI account**, built on TensorPass
 [AI Connect](https://github.com/tensorpass/aiconnect). The shop holds no model key and pays nothing per answer.
 
+**Live:** https://counter-aiconnect.vercel.app ·
+**Walkthrough (2 min):** [video](https://github.com/deepanshu1422/counter-aiconnect/releases/download/v1.0.0/counter-roasters-walkthrough.mp4)
+
+## Reported upstream while building it
+
+| Issue | Fix |
+| --- | --- |
+| [#429](https://github.com/tensorpass/aiconnect/issues/429) a server render throws on the README's `McpToolSource` line | [#434](https://github.com/tensorpass/aiconnect/pull/434) |
+| [#430](https://github.com/tensorpass/aiconnect/issues/430) Stop leaves an approval card with a dead `decide()` | [#435](https://github.com/tensorpass/aiconnect/pull/435) |
+| [#431](https://github.com/tensorpass/aiconnect/issues/431) a failed Allow anyway drops a kept exchange | [#436](https://github.com/tensorpass/aiconnect/pull/436) |
+| [#432](https://github.com/tensorpass/aiconnect/issues/432) the `system` prompt is frozen at mount | |
+| [#433](https://github.com/tensorpass/aiconnect/issues/433) discovery picks an endpoint that needs a key | |
+
 ## What it shows
 
 | AI Connect feature | Where |
