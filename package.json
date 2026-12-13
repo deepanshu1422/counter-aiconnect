@@ -1,0 +1,38 @@
+{
+  "name": "counter-aiconnect",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4710",
+    "build": "next build",
+    "start": "next start -p 4710",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "e2e": "playwright test"
+  },
+  "overrides": {
+    "@tensorpass/aiconnect": "file:vendor/tensorpass-aiconnect-0.1.23.tgz",
+    "@tensorpass/aiconnect-design": "file:vendor/tensorpass-aiconnect-design-0.1.23.tgz"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.134",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@tensorpass/aiconnect": "file:vendor/tensorpass-aiconnect-0.1.23.tgz",
+    "@tensorpass/aiconnect-design": "file:vendor/tensorpass-aiconnect-design-0.1.23.tgz",
+    "@tensorpass/aiconnect-react": "file:vendor/tensorpass-aiconnect-react-0.1.23.tgz",
+    "ai": "^7.1.5",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
