@@ -90,3 +90,8 @@ test('a gift pick the model invented, sold out or over budget is dropped', () =>
   const picks = ['house', 'house', 'sidamo', 'gesha', 'made-up'].map((productId) => ({ productId, why: 'x' }));
   assert.deepEqual(validPicks(picks, 20).map((pick) => pick.product.id), ['house']);
 });
+
+test('a shopper who asks for fruity pour over finds coffees', async () => {
+  const found = JSON.parse(await shopper().callTool('search_products', { text: 'fruity', brew: 'filter' }) as string);
+  assert.deepEqual(found.products.map((product: { id: string }) => product.id), ['yirga', 'huila', 'sidamo']);
+});

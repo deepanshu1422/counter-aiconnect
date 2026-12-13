@@ -80,7 +80,7 @@ export const TOOLS: readonly StoreTool[] = [
     name: 'search_products', title: 'Search the coffees',
     description: 'Search the catalog. Every filter is optional; call with none to list all coffees.',
     schema: z.strictObject({
-      text: z.string().max(80).optional().describe('Words such as an origin or a tasting note.'),
+      text: z.string().max(80).optional().describe('Every word must match an origin, name or tasting note, such as "fruity" or "Ethiopia".'),
       roast: z.enum(['light', 'medium', 'dark']).optional(),
       brew: z.enum(['espresso', 'filter', 'french press', 'cold brew', 'moka pot']).optional(),
       maxPriceCents: z.number().int().positive().optional().describe('US cents, so $15 is 1500.'),
