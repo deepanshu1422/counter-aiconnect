@@ -13,13 +13,10 @@ export interface Activity {
 }
 
 export function observedTools(url: string, onCall: (activity: Activity) => void): ToolSource {
-  // Made at the first call, in the browser: the constructor needs the page's address to read a relative `url`, and
-  // a server render has none.
-  let made: McpToolSource | undefined;
-  const source = () => (made ??= new McpToolSource(url, 'counter-web'));
+  const source = new McpToolSource(url, 'counter-web');
   let count = 0;
   return {
-    listTools: (options?: ToolListOptions) => source().listTools(options),
+    listTools: (options?: ToolListOptions) => source.listTools(options),
     async callTool(name: string, args: Record<string, unknown>, options?: ToolCallOptions) {
       const started = performance.now();
       const report = (ok: boolean) => {
@@ -27,7 +24,7 @@ export function observedTools(url: string, onCall: (activity: Activity) => void)
         onCall({ id: count, name, args: JSON.stringify(args), ms: Math.round(performance.now() - started), ok });
       };
       try {
-        const result = await source().callTool(name, args, options);
+        const result = await source.callTool(name, args, options);
         report(!(typeof result === 'string' && isToolError(result)));
         return result;
       } catch (error) {

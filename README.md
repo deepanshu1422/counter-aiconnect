@@ -8,20 +8,23 @@ A working coffee store whose assistant runs on **the visitor's own AI account**,
 
 ## Reported upstream while building it
 
-| Issue | Fix |
+| Issue | Outcome |
 | --- | --- |
-| [#429](https://github.com/tensorpass/aiconnect/issues/429) a server render throws on the README's `McpToolSource` line | [#434](https://github.com/tensorpass/aiconnect/pull/434) |
-| [#430](https://github.com/tensorpass/aiconnect/issues/430) Stop leaves an approval card with a dead `decide()` | [#435](https://github.com/tensorpass/aiconnect/pull/435) |
-| [#431](https://github.com/tensorpass/aiconnect/issues/431) a failed Allow anyway drops a kept exchange | [#436](https://github.com/tensorpass/aiconnect/pull/436) |
-| [#432](https://github.com/tensorpass/aiconnect/issues/432) the `system` prompt is frozen at mount | |
-| [#433](https://github.com/tensorpass/aiconnect/issues/433) discovery picks an endpoint that needs a key | |
+| [#429](https://github.com/tensorpass/aiconnect/issues/429) a server render throws on the README's `McpToolSource` line | Fixed in [#434](https://github.com/tensorpass/aiconnect/pull/434), released in 0.1.24 |
+| [#430](https://github.com/tensorpass/aiconnect/issues/430) Stop leaves an approval card with a dead `decide()` | Fixed in [#435](https://github.com/tensorpass/aiconnect/pull/435), released in 0.1.24 |
+| [#431](https://github.com/tensorpass/aiconnect/issues/431) a failed Allow anyway drops a kept exchange | Fixed in [#436](https://github.com/tensorpass/aiconnect/pull/436), released in 0.1.24 |
+| [#432](https://github.com/tensorpass/aiconnect/issues/432) the `system` prompt is frozen at mount | By design; the maintainers clarified the docs |
+| [#433](https://github.com/tensorpass/aiconnect/issues/433) discovery picks an endpoint that needs a key | Fixed by another contributor in [#461](https://github.com/tensorpass/aiconnect/pull/461) |
+
+The store now runs on the published 0.1.27. The upgrade removed the packed SDK copy and the store's own workaround
+for #429.
 
 ## What it shows
 
 | AI Connect feature | Where |
 | --- | --- |
 | Chat module with tools, tool labels and custom result cards | store page |
-| Tool approval (0.1.23): cart changes run, money waits for **Approve** | `src/components/Storefront.tsx` |
+| Tool approval: cart changes run, money waits for **Approve** | `src/components/Storefront.tsx` |
 | Own MCP server, 2026-07-28 and 2025 revisions, stateless | `src/lib/mcp.ts` |
 | Vercel AI SDK answered through `aiconnect.fetch` | `/gift` |
 | Web account sign-in (OpenRouter) with a dedicated return page | `/aiconnect/callback` |
@@ -56,9 +59,5 @@ The browser tests use a scripted wallet (`e2e/testWallet.ts`) that speaks the wa
 To chat for real, add [AI Wallet](https://tensorpass.app/wallet) or sign in with OpenRouter on the page.
 
 Set `SESSION_SECRET` in production. `NEXT_PUBLIC_OPENROUTER_MODEL` changes the model of an OpenRouter sign-in.
-
-`vendor/` holds the SDK's 0.1.23 packages, packed from
-[`397d020`](https://github.com/tensorpass/aiconnect/commit/397d020) under its Apache-2.0 licence, because npm had
-0.1.22 when this was built.
 
 Built by [Deepanshu Udhwani](https://github.com/deepanshu1422), working with Claude Code.
